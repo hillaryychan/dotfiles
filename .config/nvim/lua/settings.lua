@@ -1,7 +1,4 @@
 -- General
-vim.opt.hidden = true               -- reuse same window and switch from an unsaved buffer
-                                    -- without saving it first. Also keep undo history for
-                                    -- multiple files
 vim.opt.modelines = 0               -- security
 vim.opt.visualbell = true           -- use visual bell instead of beeping when there is an error
 vim.opt.mouse = 'a'                 -- enable mouse for all modes
@@ -16,9 +13,7 @@ vim.opt.shiftwidth = 4              -- no. of spaces to use per indent
 vim.opt.smartindent = true          -- indent based on filetype
 
 -- UI configurations
-if vim.fn.has('termguicolors') then
-  vim.opt.termguicolors = true
-end
+vim.opt.termguicolors = true
 vim.opt.showmode = false            -- don't show working mode
 vim.opt.number = true               -- show line numbers
 vim.opt.relativenumber = true       -- show relative line numbers
@@ -30,7 +25,6 @@ vim.opt.cursorline = true           -- highlight the cursor line
 vim.opt.colorcolumn = '80,100,120'  -- colour the 80th, 100th, 120th column
 vim.opt.list = true                 -- display hidden characters in vim
 vim.opt.listchars = { space =  '·', tab = '→ ', extends = '›', precedes = '‹', trail = '·', nbsp = '⎵' }
-vim.opt.inccommand = 'nosplit'      -- show effects of a command incrementally
 vim.opt.laststatus = 3              -- global statusline
 
 -- Searching
@@ -56,6 +50,6 @@ vim.api.nvim_create_autocmd('VimEnter', { pattern = '*', command = 'windo set wr
 
 vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function()
-    vim.highlight.on_yank({ timeout = 1000 })
+    vim.hl.hl_op({ higroup = 'IncSearch', timeout = 1000 })
   end,
 })
