@@ -49,7 +49,7 @@ vim.opt.splitbelow = true           -- puts new split windows to bottom of curre
 vim.opt.spell = true
 vim.opt.spelllang = { 'en_us', 'en_au' }
 vim.opt.spelloptions = { 'camel' }
-vim.opt.spellsuggest = { 'best', 9 }
+vim.opt.spellsuggest = 'best,9'
 
 -- Wrap lines for diff mode
 vim.api.nvim_create_autocmd('VimEnter', { pattern = '*', command = 'windo set wrap' })
