@@ -29,11 +29,6 @@ require('lazy').setup({
     config = function()
       -- text editing
       require('mini.align').setup()
-      require('mini.comment').setup({
-        options = {
-          ignore_blank_line = true,
-        },
-      })
       require('mini.pairs').setup()
       require('mini.splitjoin').setup()
 
@@ -96,15 +91,6 @@ require('lazy').setup({
   {
     'nvim-treesitter/nvim-treesitter',
     build = ':TSUpdate',
-    dependencies = {
-      {
-        'JoosepAlviste/nvim-ts-context-commentstring',
-        config = function()
-          vim.g.skip_ts_context_commentstring_module = true
-          require('ts_context_commentstring').setup()
-        end,
-      },
-    },
     config = function()
       require('plugins.nvim-treesitter')
     end,
