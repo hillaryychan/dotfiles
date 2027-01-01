@@ -268,7 +268,6 @@ require('lazy').setup({
     ft = { 'markdown' },
     build = function()
       vim.fn['mkdp#util#install']()
-      vim.api.nvim_set_keymap('n', '<leader>p', '<Plug>MarkdownPreviewToggle', { silent = true })
     end,
   },
 })
