@@ -53,3 +53,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
     vim.hl.hl_op({ higroup = 'IncSearch', timeout = 1000 })
   end,
 })
+
+vim.diagnostic.config({
+  virtual_text = true,
+})
